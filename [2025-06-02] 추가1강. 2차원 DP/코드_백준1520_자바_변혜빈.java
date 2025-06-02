@@ -38,11 +38,12 @@ public class Main {
 		}
 
 		// 경로의 수 구하기
-		int route = recur(0, 0);
+		int route = countRoute(0, 0);
 		System.out.println(route);
 	}
 
-	static int recur(int m, int n) {
+	// 현재 좌표부터 (M,N) 까지의 경로의 수를 구하는 재귀 함수
+	static int countRoute(int m, int n) {
 		// 기저조건: (M,N)에 도착했다면 경로 1개 추가
 		if (m == M - 1 && n == N - 1)
 			return 1;
@@ -64,7 +65,7 @@ public class Main {
 			if (am >= 0 && am < M && an >= 0 && an < N) {
 				// 조건 2: 현재 좌표보다 더 작은 가치로만 이동 가능
 				if (graph[m][n] > graph[am][an]) {
-					route += recur(am, an);
+					route += countRoute(am, an);
 				}
 			}
 		}
